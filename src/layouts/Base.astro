@@ -50,6 +50,10 @@ const menu = [
   ['Servicios', '/servicios'], ['Cremaciones', '/cremaciones'], ['Repatriación', '/repatriacion'],
   ['Cementerio', '/cementerio'], ['Información', '/about'], ['Contacto', '/contacto'],
 ];
+// "Productos y servicios" agrupa las primeras cuatro páginas; las demás van sueltas.
+const productos = menu.slice(0, 4);
+const otras = menu.slice(4);
+const activa = (r: string) => (ruta === r || ruta.startsWith(`${r}/`) ? 'page' : undefined);
 ---
 <!doctype html>
 <html lang="es-SV">
@@ -81,7 +85,16 @@ const menu = [
       <div class="ancho">
         <a class="marca" href="/">Asesoría &amp; servicios</a>
         <nav aria-label="Principal">
-          {menu.map(([n, r]) => <a href={r} aria-current={ruta === r || ruta.startsWith(`${r}/`) ? 'page' : undefined}>{n}</a>)}
+          <details class="desplegable">
+            <summary class:list={{ actual: productos.some(([, r]) => activa(r)) }}>
+              Productos y servicios
+              <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.500 1.500 6 6l4.500-4.500" /></svg>
+            </summary>
+            <ul>
+              {productos.map(([n, r]) => <li><a href={r} aria-current={activa(r)}>{n}</a></li>)}
+            </ul>
+          </details>
+          {otras.map(([n, r]) => <a href={r} aria-current={activa(r)}>{n}</a>)}
         </nav>
       </div>
     </header>
@@ -109,5 +122,16 @@ const menu = [
       <a class="boton" href={whatsapp(mensaje)} rel="noopener"><Icono nombre="whatsapp" />WhatsApp</a>
       <a class="boton claro" href={llamar}><Icono nombre="telefono" />Llamar</a>
     </div>
+    <script>
+      // El menú abre y cierra sin JavaScript; esto solo lo cierra al tocar fuera o con Escape.
+      const d = document.querySelector<HTMLDetailsElement>('.desplegable');
+      if (d) {
+        document.addEventListener('click', (e) => { if (!d.contains(e.target as Node)) d.open = false; });
+        d.addEventListener('focusout', (e) => { if (e.relatedTarget && !d.contains(e.relatedTarget as Node)) d.open = false; });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')?.focus(); }
+        });
+      }
+    </script>
   </body>
 </html>
