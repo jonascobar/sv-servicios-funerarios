@@ -30,6 +30,11 @@ const grafo: object[] = [
     telephone: negocio.telefono, email: negocio.correo,
     address: { '@type': 'PostalAddress', addressCountry: 'SV' },
     areaServed: { '@type': 'Country', name: 'El Salvador' },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00', closes: '23:59',
+    },
     sameAs: [negocio.facebook],
   },
   { '@type': 'WebSite', '@id': `${negocio.sitio}/#sitio`, name: negocio.nombre, url: `${negocio.sitio}/`, inLanguage: 'es-SV', publisher: { '@id': id } },
@@ -88,6 +93,7 @@ const menu = [
         <div>
           <p class="marca">Asesoría Funeraria</p>
           <p>El Salvador</p>
+          <p>{negocio.horario}</p>
         </div>
         <address>
           <a href={llamar}>{negocio.telefonoVisible}</a>

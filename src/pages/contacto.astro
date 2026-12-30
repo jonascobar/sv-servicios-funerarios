@@ -7,7 +7,7 @@ import negocio from '../data/negocio.json';
 import { llamar } from '../lib/enlaces';
 ---
 <Base titulo="Contacto | Asesoría Funeraria El Salvador"
-  descripcion="Contacte a Asesoría Funeraria en El Salvador por WhatsApp, teléfono o correo para recibir asesoría gratis y personalizada sobre servicios funerarios."
+  descripcion="Contacte a Asesoría Funeraria en El Salvador por WhatsApp, teléfono o correo. Atención 24/7 y asesoría gratis sobre servicios funerarios."
   mensaje="Hola, necesito asesoría funeraria"
   migas={[{ nombre: 'Contacto', ruta: '/contacto' }]}>
   <div class="ancho titulo">
@@ -20,6 +20,7 @@ import { llamar } from '../lib/enlaces';
       <dl class="datos">
         <dt>Asesora</dt><dd>{negocio.contacto}</dd>
         <dt>Teléfono y WhatsApp</dt><dd><a href={llamar}>{negocio.telefonoVisible}</a></dd>
+        <dt>Horario</dt><dd>{negocio.horario}</dd>
         <dt>Correo</dt><dd><a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></dd>
         <dt>Redes sociales</dt><dd><a href={negocio.facebook} rel="noopener">Facebook</a></dd>
       </dl>

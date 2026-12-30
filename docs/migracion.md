@@ -9,7 +9,7 @@ En Cloudflare: *Workers & Pages* → *Create* → importar un repositorio de Git
 | Campo | Valor |
 |---|---|
 | Nombre del proyecto | `sv-servicios-funerarios` (debe coincidir con `wrangler.jsonc`) |
-| Rama de producción | la rama aprobada para publicar |
+| Rama de producción | `main` (cada cambio que llegue a `main` se publica solo) |
 | Build command | `npm run build && npm run verificar` |
 | Deploy command | `npx wrangler deploy` |
 | Directorio raíz | dejar vacío o `/` |
@@ -72,7 +72,7 @@ En un horario de poco tráfico y con tu confirmación:
 - [ ] Ninguna imagen, video o enlace depende de Wix
 - [ ] Exportaste contactos, mensajes de formularios, facturas y estadísticas de Wix que quieras guardar
 - [ ] En Wix no hay otro servicio activo de este sitio (correo, dominio, apps)
-- [ ] Respaldo completo en el repositorio
+- [ ] Respaldo de Wix (ZIP) guardado en la computadora del dueño
 - [ ] **Tu confirmación expresa.** Cancelas solo el plan de "Asesoría Funeraria", no el de tus otros sitios
 
 **Después, opcional:** activar DNSSEC en Cloudflare y registrar el DS en GoDaddy; decidir qué hacer con Microsoft 365 y Zendesk. Si pagas Microsoft 365 y no lo usas, hay otro ahorro posible.

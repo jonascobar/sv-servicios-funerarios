@@ -6,7 +6,7 @@ Sitio estático hecho con Astro y pensado para Cloudflare Workers (archivos est�
 
 | Quiero cambiar | Archivo |
 |---|---|
-| Teléfono, correo, Facebook | `src/data/negocio.json` |
+| Teléfono, correo, horario, Facebook | `src/data/negocio.json` |
 | La promoción | `src/data/negocio.json`: edite `texto`, o ponga `"activa": false` para ocultarla |
 | Qué incluye un plan, tasa 0 | `src/data/planes.json` |
 | Cremaciones | `src/data/cremaciones.json` |
