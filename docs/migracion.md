@@ -77,3 +77,10 @@ En un horario de poco tráfico y con tu confirmación:
 
 **Después, opcional:** activar DNSSEC en Cloudflare y registrar el DS en GoDaddy; decidir qué hacer con Microsoft 365 y Zendesk. Si pagas Microsoft 365 y no lo usas, hay otro ahorro posible.
 
+
+## Dirección oficial sin `www`
+
+- La dirección oficial (canonical, sitemap y datos estructurados) es `https://serviciosfunerariosenelsalvador.com`.
+- En Cloudflare, el Worker tiene dos *Custom Domains*: sin `www` y con `www`. Las dos abren el sitio.
+- **No crear una redirección de `www` a sin `www`.** Hasta este cambio existió la redirección contraria (301) y los navegadores la guardan: quien la tenga quedaría en un bucle ("demasiadas redirecciones"). Google usa la dirección oficial aunque no haya redirección.
+- La regla antigua (sin `www` → `www`) queda desactivada.
