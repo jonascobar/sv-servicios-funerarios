@@ -7,6 +7,7 @@
     "descripcion": "Servicios funerarios de La Auxiliadora en San Salvador, Santa Tecla, Santa Ana y Sonsonate. Compare sus planes y reciba asesoría gratis por WhatsApp.",
     "foto": "marca-auxiliadora",
     "alt": "Fachada de La Auxiliadora",
+    "fotoPagina": { "foto": "auxiliadora-sala", "alt": "Sala de velación de La Auxiliadora con sillones, sillas y un crucifijo" },
     "logo": "auxiliadora",
     "planes": "auxiliadora",
     "servicios": [],

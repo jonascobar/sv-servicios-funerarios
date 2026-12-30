@@ -17,6 +17,8 @@ const { m } = Astro.props;
 const planes = datos.planes.filter((p) => p.marca === m.planes);
 const financiamiento = m.planes ? datos.marcas[m.planes as 'auxiliadora'].financiamiento
   : m.id === 'el-hogar-de-las-memorias' ? cremaciones.financiamiento : [];
+// La card de inicio usa `foto`; la página puede tener una más grande en `fotoPagina`.
+const principal = m.fotoPagina ?? { foto: m.foto, alt: m.alt };
 const mensaje = `Quiero información de ${m.nombre}`;
 ---
 <Base titulo={`${m.nombre} | Asesoría Funeraria`}
@@ -26,7 +28,7 @@ const mensaje = `Quiero información de ${m.nombre}`;
   <div class="ancho">
     <p class="migas"><a href="/">Inicio</a> / {m.nombre}</p>
     <div class="dos marca-cabecera">
-      <Image src={imagen(`fotos/${m.foto}`)} alt={m.alt} widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 550px" loading="eager" />
+      <Image src={imagen(`fotos/${principal.foto}`)} alt={principal.alt} widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 550px" loading="eager" />
       <div>
         <Image class="logo" src={imagen(`logos/${m.logo}`)} alt="" width={360} loading="eager" />
         <p class="suave">{m.tipo}</p>
