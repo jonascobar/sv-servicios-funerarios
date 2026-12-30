@@ -48,6 +48,16 @@ for (const u of urls) {
 const reglas = readFileSync('public/_redirects', 'utf8').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(/\s+/));
 for (const [de, a] of reglas) exigir(rutaExiste(a), `redirección ${de}: destino inexistente ${a}`);
 
+exigir(reglas.every(([de]) => /^[\x21-\x7e]+$/.test(de)), '_redirects: Cloudflare no reconoce reglas con tildes; use un comodín');
+
+// Direcciones reales de Wix con tildes, cubiertas por los comodines de _redirects.
+const conTildes = [
+  ['/product-page/servicio-mónaco', '/servicios/monaco'],
+  ['/product-page/cremación-columbario-ónix', '/cremaciones'],
+  ['/product-page/cremación-columbario-cristal-o-mármol', '/cremaciones'],
+];
+const antiguas = [...reglas.filter(([de]) => !de.includes('*')), ...conTildes];
+
 const base = process.argv[2]?.replace(/\/$/, '');
 if (base) {
   const ver = async (r, estado, destino) => {
@@ -58,11 +68,11 @@ if (base) {
   };
   await Promise.all([
     ...urls.map((u) => ver(u, 200)),
-    ...reglas.map(([de, a]) => ver(encodeURI(de), 301, a)),
+    ...antiguas.map(([de, a]) => ver(encodeURI(de), 301, a)),
     ver('/robots.txt', 200), ver('/sitemap.xml', 200), ver('/no-existe', 404), ver('/servicios?page=2', 200),
   ]);
 }
 
-console.log(`${paginas.length} páginas, ${reglas.length} redirecciones${base ? `, probado en ${base}` : ''}`);
+console.log(`${paginas.length} páginas, ${antiguas.length} redirecciones${base ? `, probado en ${base}` : ''}`);
 if (errores.length) { console.error(errores.map((e) => `✗ ${e}`).join('\n')); process.exit(1); }
 console.log('✓ Todo correcto');

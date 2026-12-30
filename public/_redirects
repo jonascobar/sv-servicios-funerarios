@@ -9,12 +9,12 @@
 /product-page/servicio-esplendor /servicios/esplendor 301
 /product-page/servicio-elegance /servicios/elegance 301
 /product-page/servicio-diamond /servicios/diamond 301
-/product-page/servicio-mónaco /servicios/monaco 301
-/product-page/cremación-columbario-ónix /cremaciones 301
-/product-page/cremación-columbario-cristal-o-mármol /cremaciones 301
 /product-page/lotes /cementerio 301
 /product-page/mausoleos /cementerio 301
 /product-page/jardineras /cementerio 301
 /product-page/monumentos /cementerio 301
 /store-products-sitemap.xml /sitemap.xml 301
 /pages-sitemap.xml /sitemap.xml 301
+# Llevan tildes en Wix (mónaco, cremación...). El comodín las evita: Cloudflare no reconoce reglas con tildes.
+/product-page/servicio-m* /servicios/monaco 301
+/product-page/cremaci* /cremaciones 301
