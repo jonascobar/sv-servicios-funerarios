@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cotizar from '../components/Cotizar.astro';
+import { imagen } from '../lib/imagenes';
+---
+<Base titulo="Información: quiénes somos | Asesoría Funeraria"
+  descripcion="Conozca Asesoría Funeraria en El Salvador: una guía compasiva y respetuosa para acompañar a su familia en los momentos difíciles de luto."
+  mensaje="Hola, necesito asesoría funeraria"
+  migas={[{ nombre: 'Información', ruta: '/about' }]}>
+  <div class="ancho titulo"><h1>¿Quiénes somos?</h1></div>
+  <section class="ancho dos" style="padding-block:16px 72px">
+    <div>
+      <p>Cuando se trata de manejar la pérdida de un ser querido, usted debe asegurarse de tener una guía compasiva y respetuosa.</p>
+      <p>Estoy aquí para apoyar a los miembros de nuestra comunidad en sus difíciles momentos de luto. La gente viene de todas partes para experimentar el alto nivel de servicio de nuestro compasivo y atento equipo.</p>
+      <p>Desde entregar servicios con las tradiciones y valores de cada familia hasta llegar con recursos útiles, estamos aquí para usted a través de cada paso.</p>
+      <div class="botones"><Cotizar mensaje="Hola, necesito asesoría funeraria" texto="Escribir por WhatsApp" /></div>
+    </div>
+    <Image src={imagen('fotos/hogar-sala')} alt="Sala con bancas de madera en El Hogar de las Memorias" widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 550px" loading="eager" />
+  </section>
+</Base>

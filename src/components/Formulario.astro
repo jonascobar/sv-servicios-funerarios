@@ -1,0 +1,24 @@
+---
+import { numeroWhatsApp } from '../lib/enlaces';
+import Icono from './Icono.astro';
+---
+<!-- Sin JavaScript también funciona: envía el mensaje directamente a WhatsApp. -->
+<form action="https://api.whatsapp.com/send" method="get" id="form-whatsapp">
+  <input type="hidden" name="phone" value={numeroWhatsApp} />
+  <label for="nombre">Nombre</label>
+  <input id="nombre" type="text" autocomplete="name" />
+  <label for="mensaje">¿En qué podemos ayudarle?</label>
+  <textarea id="mensaje" name="text" rows="5" required></textarea>
+  <button class="boton" type="submit"><Icono nombre="whatsapp" />Continuar en WhatsApp</button>
+  <p class="suave">Se abrirá WhatsApp con su mensaje escrito. Nada se envía hasta que usted lo confirme allí.</p>
+</form>
+<script>
+  import { whatsapp } from '../lib/enlaces';
+  const f = document.querySelector<HTMLFormElement>('#form-whatsapp')!;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (id: string) => f.querySelector<HTMLInputElement>(`#${id}`)!.value.trim();
+    const n = v('nombre');
+    location.href = whatsapp((n ? `Hola, soy ${n}. ` : '') + v('mensaje'));
+  });
+</script>

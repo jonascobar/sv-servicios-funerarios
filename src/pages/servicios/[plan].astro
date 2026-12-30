@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Cotizar from '../../components/Cotizar.astro';
+import { imagen } from '../../lib/imagenes';
+import datos from '../../data/planes.json';
+
+export function getStaticPaths() {
+  return datos.planes.map((plan) => ({ params: { plan: plan.id }, props: { plan } }));
+}
+const { plan } = Astro.props;
+const marca = datos.marcas[plan.marca as 'auxiliadora'];
+const mensaje = `Quiero cotizar el ${plan.nombre} de ${marca.nombre}`;
+const carroza = plan.incluye.find((x) => x.startsWith('Carroza'))!.toLowerCase();
+---
+<Base titulo={`${plan.nombre} de ${marca.nombre} | Asesoría Funeraria`}
+  descripcion={`${plan.nombre} de ${marca.nombre} en El Salvador: ataúd o cofre categoría ${plan.cofre}, ${carroza} y más. Vea todo lo que incluye y cotice por WhatsApp.`}
+  mensaje={mensaje}
+  migas={[{ nombre: 'Servicios', ruta: '/servicios' }, { nombre: plan.nombre, ruta: `/servicios/${plan.id}` }]}
+  datos={[{ '@type': 'Service', name: plan.nombre, serviceType: 'Servicio funerario', brand: { '@type': 'Brand', name: marca.nombre }, areaServed: { '@type': 'Country', name: 'El Salvador' }, provider: { '@type': 'Organization', name: marca.nombre } }]}>
+  <div class="ancho">
+    <p class="migas"><a href="/servicios">Servicios</a> / {marca.nombre}</p>
+    <div class="titulo">
+      <h1>{plan.nombre}</h1>
+      <p>{plan.descripcion ?? `Servicio funerario de ${marca.nombre}.`}</p>
+    </div>
+    <div class="dos" style="padding-bottom:56px">
+      <div>
+        <Image src={imagen(`fotos/${plan.id}`)} alt="" widths={[400, 700, 1131]} sizes="(max-width:900px) 92vw, 550px" loading="eager" style="width:100%;border-radius:6px;margin-bottom:24px" />
+        <div class="tasa">{marca.financiamiento.map((f) => <p>{f}</p>)}</div>
+        <Cotizar mensaje={mensaje} texto="Cotizar este servicio" />
+      </div>
+      <div>
+        <h2>Qué incluye</h2>
+        <ul class="lista">{plan.incluye.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+  <section class="banda salvia">
+    <div class="ancho">
+      <h2>{plan.volantes.length > 1 ? 'Detalle por sucursal' : 'Volante del plan'}</h2>
+      <p>Toque la imagen para verla completa.</p>
+      <div class="volantes">
+        {plan.volantes.map((v) => <a href={imagen(`volantes/${v.archivo}`).src}><Image src={imagen(`volantes/${v.archivo}`)} alt="" widths={[240, 480]} sizes="240px" />{v.titulo}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>

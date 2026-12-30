@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cotizar from '../components/Cotizar.astro';
+import TarjetaPlan from '../components/TarjetaPlan.astro';
+import { imagen } from '../lib/imagenes';
+import datos from '../data/planes.json';
+import ciudades from '../data/ciudades.json';
+const masCotizados = datos.planes.filter((p) => ['preferencial', 'estrella'].includes(p.id));
+const logos = [['auxiliadora', 'La Auxiliadora'], ['capillas', 'Capillas Memoriales'], ['colinas', 'Parque Memorial Las Colinas'], ['hogar', 'El Hogar de las Memorias']];
+---
+<Base titulo="Servicios funerarios en El Salvador | Asesoría Funeraria"
+  descripcion="Asesoría funeraria gratis para ayudarle a tomar la mejor decisión con La Auxiliadora, Capillas Memoriales, Parque Memorial Las Colinas y El Hogar de las Memorias.">
+  <section class="portada">
+    <Image src={imagen('fotos/portada')} alt="Instalaciones de Capillas Memoriales, Parque Memorial Las Colinas, El Hogar de las Memorias y La Auxiliadora" widths={[480, 800, 1200, 2043]} sizes="100vw" loading="eager" fetchpriority="high" quality={70} />
+    <div class="ancho">
+      <h1>Servicios funerarios en El Salvador</h1>
+      <p>Asesoría gratis para ayudarle a tomar la mejor decisión en servicios funerarios, cremaciones, cementerio y repatriación.</p>
+      <div class="botones">
+        <Cotizar />
+        <a class="boton claro" href="/servicios">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda ancho">
+    <h2>Nuestras marcas</h2>
+    <ul class="logos">
+      {logos.map(([id, n]) => <li><Image src={imagen(`logos/${id}`)} alt={n} width={360} /></li>)}
+    </ul>
+  </section>
+
+  <section class="banda salvia">
+    <div class="ancho">
+      <h2>Los más cotizados</h2>
+      <p>Con el fin de satisfacer todas sus necesidades mientras enfrenta las dificultades que conlleva la muerte de un ser querido, le brindamos una amplia gama de servicios y productos. Desde la coordinación de la logística hasta la preparación de la documentación, usted está en buenas manos con nosotros.</p>
+      <div class="tarjetas par">
+        {masCotizados.map((p) => <TarjetaPlan plan={p} marca={datos.marcas[p.marca as 'auxiliadora'].nombre} />)}
+      </div>
+      <p style="margin-top:1.5em"><a href="/servicios">Ver todos los servicios funerarios</a></p>
+    </div>
+  </section>
+
+  <section class="banda ancho dos">
+    <div>
+      <h2>Repatriación</h2>
+      <p>Servicios funerarios de repatriación para clientes en el extranjero, incluyendo los trámites, el traslado del ser querido y el boleto aéreo del cofre y de un acompañante.</p>
+      <div class="botones">
+        <Cotizar mensaje="Quiero cotizar una repatriación" texto="Cotizar repatriación" />
+        <a class="boton claro" href="/repatriacion">Qué incluye</a>
+      </div>
+    </div>
+    <div>
+      <h3>Ciudades en Estados Unidos</h3>
+      <ul class="ciudades">{ciudades.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="banda salvia">
+    <div class="ancho dos">
+      <Image src={imagen('fotos/columbario-onix')} alt="Columbarios de ónix iluminados en El Hogar de las Memorias" widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 550px" />
+      <div>
+        <h2>Cremaciones</h2>
+        <blockquote>“Cada columbario se convertirá en la esencia de su ser amado, donde usted podrá colocar detalles únicos que marcaron una historia.”</blockquote>
+        <p>Columbarios de ónix, mármol y cristal en El Hogar de las Memorias.</p>
+        <a class="boton claro" href="/cremaciones">Más detalles</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda ancho dos">
+    <div>
+      <h2>Cementerio</h2>
+      <p>Lotes, mausoleos, monumentos y jardineras en Parque Memorial Las Colinas.</p>
+      <a class="boton claro" href="/cementerio">Ver opciones</a>
+    </div>
+    <Image src={imagen('fotos/mausoleos')} alt="Mausoleos de Parque Memorial Las Colinas" widths={[400, 700, 1200]} sizes="(max-width:900px) 92vw, 550px" />
+  </section>
+</Base>

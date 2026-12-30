@@ -1,0 +1,14 @@
+{
+  "nombre": "Asesoría Funeraria",
+  "sitio": "https://www.serviciosfunerariosenelsalvador.com",
+  "contacto": "Rosy Escobar",
+  "telefono": "+50379245814",
+  "telefonoVisible": "+503 7924-5814",
+  "correo": "asesorparquememorialcolinas@gmail.com",
+  "facebook": "https://www.facebook.com/104857421189909",
+  "promocion": {
+    "activa": true,
+    "texto": "20% de descuento en cremaciones, servicios funerarios y cementerio."
+  },
+  "verificacionGoogle": "QPgsYtBPcfPMuSZXpDDaRK3ZryzdX3xQgPpAL2pJOBc"
+}

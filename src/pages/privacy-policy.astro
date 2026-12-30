@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import negocio from '../data/negocio.json';
+import { llamar } from '../lib/enlaces';
+---
+<Base titulo="Política de privacidad | Asesoría Funeraria"
+  descripcion="Cómo Asesoría Funeraria usa y protege la información que usted comparte al escribirnos por WhatsApp, teléfono o correo electrónico."
+  migas={[{ nombre: 'Política de privacidad', ruta: '/privacy-policy' }]}>
+  <div class="ancho titulo"><h1>Política de privacidad</h1></div>
+  <div class="ancho" style="padding-block:8px 72px">
+    <h2>1. Información que recopilamos</h2>
+    <p>Este sitio no guarda datos personales en formularios. Cuando usted nos contacta por WhatsApp, teléfono o correo, podemos recibir:</p>
+    <ul><li>Nombre completo</li><li>Número de teléfono</li><li>Dirección de correo electrónico</li><li>Cualquier comentario o mensaje que decida incluir</li></ul>
+    <p>El formulario de contacto solo prepara un mensaje y abre WhatsApp. El uso de WhatsApp se rige también por las políticas de esa empresa.</p>
+    <h2>2. Uso de la información</h2>
+    <p>La información recibida será utilizada exclusivamente para:</p>
+    <ul><li>Comunicarnos con usted y responder a sus solicitudes de información.</li><li>Brindarle asesoría personalizada sobre nuestros servicios funerarios.</li><li>Enviarle actualizaciones relacionadas con nuestros servicios, si así lo acepta.</li></ul>
+    <h2>3. Protección de datos</h2>
+    <p>Nos comprometemos a proteger la información que nos proporciona. Implementamos medidas de seguridad administrativas, técnicas y físicas para evitar accesos no autorizados, pérdida o alteración de sus datos personales.</p>
+    <h2>4. Compartición de información</h2>
+    <p>No compartiremos, venderemos ni alquilaremos su información personal a terceros sin su consentimiento previo, excepto cuando sea requerido por ley o para cumplir con los servicios solicitados.</p>
+    <h2>5. Sus derechos</h2>
+    <p>Usted tiene derecho a:</p>
+    <ul><li>Acceder, corregir o actualizar su información personal.</li><li>Solicitar la eliminación de sus datos de nuestras bases de datos.</li><li>Retirar su consentimiento para el uso de sus datos en cualquier momento.</li></ul>
+    <h2>6. Cambios en la política de privacidad</h2>
+    <p>Podemos actualizar esta política ocasionalmente para reflejar cambios en nuestras prácticas o requisitos legales. Le recomendamos revisar esta página periódicamente.</p>
+    <h2>7. Contacto</h2>
+    <p>Para ejercer sus derechos o hacer preguntas sobre esta política, escríbanos a <a href={`mailto:${negocio.correo}`} style="overflow-wrap:anywhere">{negocio.correo}</a> o llame al <a href={llamar}>{negocio.telefonoVisible}</a>.</p>
+  </div>
+</Base>

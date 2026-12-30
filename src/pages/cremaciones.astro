@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cotizar from '../components/Cotizar.astro';
+import { imagen } from '../lib/imagenes';
+import datos from '../data/cremaciones.json';
+const fotos = [['columbario-onix-lateral', 'Columbarios de ónix con bancas al centro'], ['columbario-cristal', 'Sala con columbarios de cristal y sillones'], ['columbario-portal-al-cielo', 'Sala Portal al Cielo con columbarios de cristal'], ['hogar-sala', 'Sala con bancas de madera en El Hogar de las Memorias']];
+const poster = imagen('fotos/video-hogar');
+---
+<Base titulo="Cremación y columbarios en El Salvador | Asesoría Funeraria"
+  descripcion="Cremación con columbario de ónix, cristal o mármol en El Hogar de las Memorias, El Salvador. Conozca qué incluye y las opciones de pago con tasa 0."
+  mensaje="Quiero cotizar una cremación"
+  migas={[{ nombre: 'Cremaciones', ruta: '/cremaciones' }]}
+  datos={[{ '@type': 'Service', name: 'Cremación con columbario', serviceType: 'Cremación', areaServed: { '@type': 'Country', name: 'El Salvador' }, provider: { '@type': 'Organization', name: 'El Hogar de las Memorias' } }]}>
+  <div class="ancho titulo">
+    <h1>Cremaciones</h1>
+    <p>Usted podrá encontrar hermosos columbarios con frente de ónix, grabados con imágenes y textos religiosos. Además, columbarios de mármol con escritos bíblicos grabados delicadamente. Los columbarios con frente de cristal evocan las memorias y el resguardo de lo más preciado de su ser querido, entre elementos naturales y la cálida luz del sol.</p>
+  </div>
+  <section class="banda ancho">
+    <div class="tasa">{datos.financiamiento.map((f) => <p>{f}</p>)}</div>
+    <div class="dos">
+      {datos.opciones.map((o) => (
+        <div id={o.id}>
+          <h2>{o.nombre}</h2>
+          <ul class="lista">{o.incluye.map((x) => <li>{x}</li>)}</ul>
+          <Cotizar mensaje={`Quiero cotizar: ${o.nombre}`} texto="Cotizar" />
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="banda salvia">
+    <div class="ancho">
+      <h2>El Hogar de las Memorias</h2>
+      <div class="dos">
+        {fotos.map(([f, alt]) => <Image src={imagen(`fotos/${f}`)} alt={alt} widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 550px" />)}
+      </div>
+    </div>
+  </section>
+  <section class="banda ancho dos">
+    <div>
+      <h2>Un espacio con sus recuerdos</h2>
+      <blockquote>“Cada columbario se convertirá en la esencia de su ser amado, donde usted podrá colocar detalles únicos que marcaron una historia.”</blockquote>
+      <p><a href={imagen('volantes/hogar-de-las-memorias').src}>Ver imagen de las salas Nuevo Amanecer y Portal al Cielo</a></p>
+    </div>
+    <video class="vertical" controls preload="none" playsinline poster={poster.src} width="720" height="1280" aria-label="Video: columbario personalizado con urna, fotografía y recuerdos"><source src="/videos/hogar-de-las-memorias.mp4" type="video/mp4" /></video>
+  </section>
+</Base>

@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import TarjetaPlan from '../components/TarjetaPlan.astro';
+import { imagen } from '../lib/imagenes';
+import datos from '../data/planes.json';
+const grupos = Object.entries(datos.marcas).map(([id, m]) => ({ id, ...m, planes: datos.planes.filter((p) => p.marca === id) }));
+const beneficios = [
+  ['Asistencia Integral', ['auxiliadora-asistencia-integral', 'capillas-asistencia-integral'], 'Orientación médica telefónica, asistencia médica a domicilio, fisioterapia y rehabilitación, reparaciones menores en el hogar y descuentos en consultas médicas y laboratorios.'],
+  ['Mediphone', ['auxiliadora-mediphone', 'capillas-mediphone'], 'Asistencia médica telefónica, soporte en emergencias o problemas médicos, red de especialistas y descuentos en consultas y laboratorios.'],
+  ['Doctor Vida', ['auxiliadora-doctor-vida', 'capillas-doctor-vida'], 'Orientación médica en línea sobre urgencias y primeros auxilios, medicación y efectos secundarios, cuidado de niños y orientación infantil.'],
+  ['Asistencia Vial', ['capillas-asistencia-vial'], 'Remolque o transporte del vehículo, cerrajería, asistencia en caso de pérdida de documentos o robo y asesoría en la denuncia del robo del vehículo.'],
+] as const;
+---
+<Base titulo="Planes y servicios funerarios | Asesoría Funeraria"
+  descripcion="Conozca los servicios funerarios de La Auxiliadora y Capillas Memoriales en El Salvador: qué incluye cada plan y opciones de pago con tasa 0."
+  migas={[{ nombre: 'Servicios', ruta: '/servicios' }]}>
+  <div class="ancho titulo">
+    <h1>Servicios funerarios</h1>
+    <p>Compare qué incluye cada servicio y cotice por WhatsApp. También ofrecemos <a href="/cremaciones">cremaciones</a>, <a href="/cementerio">cementerio</a> y <a href="/repatriacion">repatriación</a>.</p>
+  </div>
+  {grupos.map((g, i) => (
+    <section class:list={['banda', { salvia: i % 2 }]} id={g.id}>
+      <div class="ancho">
+        <h2>{g.nombre}</h2>
+        <p>{g.financiamiento.join(' ')}</p>
+        <div class="tarjetas">{g.planes.map((p) => <TarjetaPlan plan={p} marca={g.nombre} />)}</div>
+      </div>
+    </section>
+  ))}
+  <section class="banda ancho">
+    <h2>Beneficios de los planes de prenecesidad</h2>
+    <p>Al adquirir planes de prenecesidad puede obtener estos beneficios:</p>
+    <div class="dos">
+      {beneficios.map(([n, imgs, t]) => (
+        <div>
+          <h3>{n}</h3>
+          <p>{t}</p>
+          <div class="volantes">
+            {imgs.map((a) => { const m = a.startsWith('aux') ? 'La Auxiliadora' : 'Capillas Memoriales'; return (
+              <a href={imagen(`beneficios/${a}`).src}><Image src={imagen(`beneficios/${a}`)} alt="" widths={[220, 440]} sizes="220px" />Ver volante de {n}, {m}</a>
+            ); })}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

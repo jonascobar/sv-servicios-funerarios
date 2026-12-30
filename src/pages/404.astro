@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Cotizar from '../components/Cotizar.astro';
+---
+<Base titulo="Página no encontrada | Asesoría Funeraria" descripcion="La página que busca no existe o cambió de dirección." noindex>
+  <div class="ancho titulo" style="padding-bottom:72px">
+    <h1>No encontramos esa página</h1>
+    <p>Puede ver los <a href="/servicios">servicios funerarios</a>, volver al <a href="/">inicio</a> o escribirnos y le ayudamos.</p>
+    <div class="botones"><Cotizar mensaje="Hola, necesito asesoría funeraria" texto="Escribir por WhatsApp" /></div>
+  </div>
+</Base>

@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/literata/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import negocio from '../data/negocio.json';
+import Icono from '../components/Icono.astro';
+import { imagen } from '../lib/imagenes';
+import { whatsapp, llamar } from '../lib/enlaces';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  mensaje?: string;
+  migas?: { nombre: string; ruta: string }[];
+  datos?: object[];
+  noindex?: boolean;
+}
+const { titulo, descripcion, mensaje, migas = [], datos = [], noindex } = Astro.props;
+const ruta = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/').replace(/(.)\/$/, '$1');
+const url = new URL(ruta, negocio.sitio).href;
+const social = await getImage({ src: imagen('fotos/portada'), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const foto = new URL(social.src, negocio.sitio).href;
+const id = `${negocio.sitio}/#asesoria`;
+
+const grafo: object[] = [
+  {
+    '@type': 'LocalBusiness', '@id': id, name: negocio.nombre, url: `${negocio.sitio}/`, image: foto,
+    description: 'Asesoría funeraria gratis en El Salvador.',
+    telephone: negocio.telefono, email: negocio.correo,
+    address: { '@type': 'PostalAddress', addressCountry: 'SV' },
+    areaServed: { '@type': 'Country', name: 'El Salvador' },
+    sameAs: [negocio.facebook],
+  },
+  { '@type': 'WebSite', '@id': `${negocio.sitio}/#sitio`, name: negocio.nombre, url: `${negocio.sitio}/`, inLanguage: 'es-SV', publisher: { '@id': id } },
+  ...datos.map((d) => ({ ...d, url })),
+];
+if (migas.length) grafo.push({
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ nombre: 'Inicio', ruta: '/' }, ...migas].map((m, i) => ({
+    '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.ruta, negocio.sitio).href,
+  })),
+});
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c');
+
+const menu = [
+  ['Servicios', '/servicios'], ['Cremaciones', '/cremaciones'], ['Repatriación', '/repatriacion'],
+  ['Cementerio', '/cementerio'], ['Información', '/about'], ['Contacto', '/contacto'],
+];
+---
+<!doctype html>
+<html lang="es-SV">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="google-site-verification" content={negocio.verificacionGoogle} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:locale" content="es_SV" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={foto} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#17443c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={jsonld} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    {negocio.promocion.activa && <p class="promo">{negocio.promocion.texto}</p>}
+    <header>
+      <div class="ancho">
+        <a class="marca" href="/">Asesoría Funeraria</a>
+        <nav aria-label="Principal">
+          {menu.map(([n, r]) => <a href={r} aria-current={ruta === r || ruta.startsWith(`${r}/`) ? 'page' : undefined}>{n}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer>
+      <div class="ancho">
+        <div>
+          <p class="marca">Asesoría Funeraria</p>
+          <p>El Salvador</p>
+        </div>
+        <address>
+          <a href={llamar}>{negocio.telefonoVisible}</a>
+          <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>
+          <a href={negocio.facebook} rel="noopener">Facebook</a>
+        </address>
+        <nav aria-label="Pie de página">
+          {menu.map(([n, r]) => <a href={r}>{n}</a>)}
+          <a href="/privacy-policy">Política de privacidad</a>
+        </nav>
+        <p class="derechos">© {new Date().getFullYear()} Asesoría Funeraria El Salvador. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+    <div class="fijo">
+      <a class="boton" href={whatsapp(mensaje)} rel="noopener"><Icono nombre="whatsapp" />WhatsApp</a>
+      <a class="boton claro" href={llamar}><Icono nombre="telefono" />Llamar</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "financiamiento": [
+    "Tasa 0 con bancos afiliados hasta 36 meses.",
+    "Tasa 0 con El Hogar de las Memorias hasta 18 meses."
+  ],
+  "opciones": [
+    {
+      "id": "columbario-onix",
+      "nombre": "Cremación Columbario Ónix",
+      "incluye": [
+        "Contenedor de cenizas",
+        "Columbario individual 30 × 30, ónix",
+        "Asesoría para trámites",
+        "1 cremación",
+        "1 urna de madera (2 diseños a escoger)",
+        "Libro de condolencias",
+        "Tarjeta de agradecimiento",
+        "Certificado de cremación",
+        "Ceremonia de cenizas"
+      ],
+      "precio": null
+    },
+    {
+      "id": "columbario-cristal-o-marmol",
+      "nombre": "Cremación Columbario Cristal o Mármol",
+      "incluye": [
+        "Contenedor de cenizas",
+        "Columbario individual 30 × 30, cristal o mármol",
+        "Asesoría para trámites",
+        "1 cremación",
+        "1 urna de madera (2 diseños a escoger)",
+        "Libro de condolencias",
+        "Tarjeta de agradecimiento",
+        "Certificado de cremación",
+        "Ceremonia de cenizas"
+      ],
+      "precio": null
+    }
+  ]
+}

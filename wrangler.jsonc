@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sv-servicios-funerarios",
+  "compatibility_date": "2026-12-01",
+  // Solo archivos estáticos, sin código de servidor.
+  // Fase 2 (cotizador): agregar "main" aquí solo si hace falta código de servidor.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

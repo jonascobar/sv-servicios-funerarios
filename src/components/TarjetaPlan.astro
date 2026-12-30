@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../lib/imagenes';
+const { plan, marca, h = 'h3' } = Astro.props;
+const H = h;
+---
+<article class="tarjeta">
+  <Image src={imagen(`fotos/${plan.id}`)} alt="" widths={[360, 560, 800]} sizes="(max-width:640px) 92vw, 380px" />
+  <div>
+    <H><a href={`/servicios/${plan.id}`}>{plan.nombre}</a></H>
+    <p class="suave">{marca}</p>
+    <p>{plan.descripcion ?? `Ataúd o cofre categoría ${plan.cofre}. ${plan.incluye.find((x: string) => x.startsWith('Carroza'))}.`}</p>
+  </div>
+</article>

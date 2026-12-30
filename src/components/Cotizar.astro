@@ -1,0 +1,7 @@
+---
+import Icono from './Icono.astro';
+import { whatsapp } from '../lib/enlaces';
+interface Props { mensaje?: string; texto?: string }
+const { mensaje, texto = 'Cotizar por WhatsApp' } = Astro.props;
+---
+<a class="boton" href={whatsapp(mensaje)} rel="noopener"><Icono nombre="whatsapp" />{texto}</a>

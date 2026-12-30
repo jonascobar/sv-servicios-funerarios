@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import Cotizar from '../components/Cotizar.astro';
+import Icono from '../components/Icono.astro';
+import negocio from '../data/negocio.json';
+import { llamar } from '../lib/enlaces';
+---
+<Base titulo="Contacto | Asesoría Funeraria El Salvador"
+  descripcion="Contacte a Asesoría Funeraria en El Salvador por WhatsApp, teléfono o correo para recibir asesoría gratis y personalizada sobre servicios funerarios."
+  mensaje="Hola, necesito asesoría funeraria"
+  migas={[{ nombre: 'Contacto', ruta: '/contacto' }]}>
+  <div class="ancho titulo">
+    <h1>Comuníquese con nosotros</h1>
+    <p>Contáctenos en cualquier momento, estamos para servirle.</p>
+  </div>
+  <section class="banda ancho dos">
+    <div>
+      <h2>Contacto directo</h2>
+      <dl class="datos">
+        <dt>Asesora</dt><dd>{negocio.contacto}</dd>
+        <dt>Teléfono y WhatsApp</dt><dd><a href={llamar}>{negocio.telefonoVisible}</a></dd>
+        <dt>Correo</dt><dd><a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></dd>
+        <dt>Redes sociales</dt><dd><a href={negocio.facebook} rel="noopener">Facebook</a></dd>
+      </dl>
+      <div class="botones"><Cotizar mensaje="Hola, necesito asesoría funeraria" texto="Escribir por WhatsApp" /><a class="boton claro" href={llamar}><Icono nombre="telefono" />Llamar</a></div>
+    </div>
+    <div><h2>Envíe un mensaje</h2><Formulario /></div>
+  </section>
+</Base>

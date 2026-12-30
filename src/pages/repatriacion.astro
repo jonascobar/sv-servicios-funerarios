@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Cotizar from '../components/Cotizar.astro';
+import ciudades from '../data/ciudades.json';
+const m = 'Quiero cotizar una repatriación';
+const eeuu = ['Retiro del ser querido desde el lugar de fallecimiento hacia fuera de la red (únicamente en las ciudades mencionadas).', 'Embalsamamiento necesario para el destino final.', 'Resguardo adecuado de los restos.', 'Gestión de la documentación requerida para el traslado internacional.', 'Ataúd básico para el traslado.', 'Embalaje necesario para el transporte.', 'Boleto aéreo del cofre con los restos.', 'Traslado desde la funeraria hasta el aeropuerto de la ciudad.'];
+const sv = ['Pago del boleto aéreo para un acompañante (ida y regreso).', 'Retiro de los restos desde el aeropuerto.', 'Asesoría en los trámites necesarios en el aeropuerto.', 'Traslado desde el aeropuerto hacia nuestro laboratorio (en caso de velación en una de nuestras funerarias).', 'Instalación de los restos en una capilla estándar (Maquilishuat de La Auxiliadora o Las Camelias de Capillas Memoriales, con productos y precios diferenciados).', 'Atención personalizada por parte de un consejero familiar durante el servicio funerario.', 'Acceso a Wi-Fi en todas nuestras instalaciones.', 'Café, té y agua ilimitados durante todo el servicio.', 'Tarjetas de agradecimiento.', 'Carroza tradicional.', 'Funeral al día siguiente sin costo adicional, si el cementerio está ubicado dentro de un radio de 30 km alrededor de la funeraria que brindó el servicio.'];
+---
+<Base titulo="Repatriación de EE. UU. a El Salvador | Asesoría Funeraria"
+  descripcion="Repatriación de un ser querido desde Estados Unidos a El Salvador: trámites, traslado, boleto aéreo del cofre y de un acompañante. Cotice por WhatsApp."
+  mensaje={m}
+  migas={[{ nombre: 'Repatriación', ruta: '/repatriacion' }]}
+  datos={[{ '@type': 'Service', name: 'Repatriación de Estados Unidos a El Salvador', serviceType: 'Repatriación funeraria', areaServed: ciudades.map((name) => ({ '@type': 'Place', name })), provider: { '@id': 'https://www.serviciosfunerariosenelsalvador.com/#asesoria' } }]}>
+  <div class="ancho titulo">
+    <h1>Repatriación de Estados Unidos a El Salvador</h1>
+    <p>Servicios funerarios de repatriación para clientes en el extranjero, incluyendo los trámites, el traslado del ser querido y el boleto aéreo del cofre y de un acompañante.</p>
+    <div class="botones"><Cotizar mensaje={m} texto="Cotizar repatriación" /></div>
+  </div>
+  <section class="banda ancho">
+    <h2>Ciudades</h2>
+    <ul class="ciudades">{ciudades.map((c) => <li>{c}</li>)}</ul>
+  </section>
+  <section class="banda salvia">
+    <div class="ancho dos">
+      <div><h2>¿Qué cubre en Estados Unidos?</h2><ul class="lista">{eeuu.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2>¿Qué cubre en El Salvador?</h2><ul class="lista">{sv.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,355 @@
+{
+  "marcas": {
+    "auxiliadora": {
+      "nombre": "La Auxiliadora",
+      "financiamiento": [
+        "Tasa 0 con bancos afiliados hasta 36 meses.",
+        "Tasa 0 con La Auxiliadora hasta 12 meses."
+      ]
+    },
+    "capillas": {
+      "nombre": "Capillas Memoriales",
+      "financiamiento": [
+        "Tasa 0 con bancos afiliados hasta 36 meses.",
+        "Tasa 0 con Capillas Memoriales hasta 12 meses."
+      ]
+    }
+  },
+  "planes": [
+    {
+      "id": "preferencial",
+      "nombre": "Servicio Preferencial",
+      "marca": "auxiliadora",
+      "cofre": "Básica",
+      "descripcion": "Es el servicio funerario de La Auxiliadora que cuenta con todos los elementos necesarios para un homenaje de despedida.",
+      "incluye": [
+        "1 ataúd a escoger, categoría básica",
+        "Sala de velación",
+        "Carroza tradicional",
+        "1 consultoría legal para preparación de testamento",
+        "50 unidades de pan dulce",
+        "Café y agua ilimitada",
+        "50 recuerdos",
+        "25 tarjetas",
+        "Preparación química especializada 24 horas",
+        "Libro de condolencias",
+        "Charlas del duelo"
+      ],
+      "volantes": [
+        {
+          "archivo": "preferencial-san-salvador",
+          "titulo": "Preferencial + destino final, San Salvador"
+        },
+        {
+          "archivo": "preferencial-santa-tecla",
+          "titulo": "Preferencial, Santa Tecla"
+        },
+        {
+          "archivo": "preferencial-santa-ana",
+          "titulo": "Preferencial + destino final, Santa Ana"
+        },
+        {
+          "archivo": "preferencial-sonsonate",
+          "titulo": "Preferencial, Sonsonate"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "especial",
+      "nombre": "Servicio Especial",
+      "marca": "auxiliadora",
+      "cofre": "Estándar",
+      "descripcion": null,
+      "incluye": [
+        "1 ataúd a escoger, categoría estándar",
+        "Sala de velación",
+        "Carroza tradicional",
+        "1 consultoría legal para preparación de testamento",
+        "100 unidades de pan dulce",
+        "Té, café y agua ilimitada",
+        "75 recuerdos",
+        "25 tarjetas",
+        "Libro de condolencias",
+        "Charlas del duelo"
+      ],
+      "volantes": [
+        {
+          "archivo": "especial-santa-ana",
+          "titulo": "Especial, Santa Ana"
+        },
+        {
+          "archivo": "especial-santa-tecla",
+          "titulo": "Especial, Santa Tecla"
+        },
+        {
+          "archivo": "especial-sonsonate",
+          "titulo": "Especial, Sonsonate"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "deluxe",
+      "nombre": "Servicio Deluxe",
+      "marca": "auxiliadora",
+      "cofre": "Superior",
+      "descripcion": null,
+      "incluye": [
+        "1 ataúd a escoger, categoría superior",
+        "Sala de velación en segundo y tercer nivel, San Salvador",
+        "Carroza de lujo",
+        "100 recuerdos",
+        "Velación virtual",
+        "5 emblemas de luto",
+        "Vehículo para transportar flores",
+        "1 consultoría legal para preparación de testamento",
+        "1 consultoría legal para ejecución del testamento",
+        "150 unidades de pan dulce",
+        "Té y 75 refrescos",
+        "Café y agua ilimitada"
+      ],
+      "volantes": [
+        {
+          "archivo": "deluxe-san-salvador",
+          "titulo": "Deluxe, San Salvador"
+        },
+        {
+          "archivo": "deluxe-santa-tecla",
+          "titulo": "Deluxe, Santa Tecla"
+        },
+        {
+          "archivo": "deluxe-sonsonate",
+          "titulo": "Deluxe + destino final, Sonsonate"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "esmeralda",
+      "nombre": "Servicio Esmeralda",
+      "marca": "auxiliadora",
+      "cofre": "Diamond",
+      "descripcion": null,
+      "incluye": [
+        "Elección de capilla según disponibilidad (San Salvador, capilla en segundo y tercer nivel)",
+        "Cofre a escoger, categoría Diamond",
+        "Carroza de lujo",
+        "150 recuerdos",
+        "Velación virtual",
+        "10 emblemas de luto",
+        "1 consultoría legal para preparación de testamento",
+        "1 consultoría legal para ejecución del testamento",
+        "1 vehículo para transportar flores",
+        "2 parqueos reservados para la familia doliente",
+        "1 portarretrato para colocar sobre el ataúd",
+        "1 arreglo floral",
+        "200 bocadillos dulces o salados",
+        "Té y 100 refrescos para acompañantes",
+        "Café y agua ilimitada"
+      ],
+      "volantes": [
+        {
+          "archivo": "esmeralda",
+          "titulo": "Plan Esmeralda"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "brillante",
+      "nombre": "Servicio Brillante",
+      "marca": "auxiliadora",
+      "cofre": "Emperador",
+      "descripcion": null,
+      "incluye": [
+        "Elección de capilla según disponibilidad",
+        "Cofre a escoger, categoría Emperador",
+        "Carroza de lujo",
+        "200 recuerdos",
+        "Velación virtual",
+        "10 emblemas de luto",
+        "1 consultoría legal para preparación de testamento",
+        "1 consultoría legal para ejecución del testamento",
+        "1 vehículo para transportar flores",
+        "5 parqueos reservados para la familia doliente",
+        "1 portarretrato para colocar sobre el ataúd",
+        "1 arreglo floral",
+        "200 bocadillos salados",
+        "200 bocadillos dulces",
+        "Té y 200 refrescos para acompañantes",
+        "Café y agua ilimitada"
+      ],
+      "volantes": [
+        {
+          "archivo": "brillante-san-salvador",
+          "titulo": "Brillante, San Salvador"
+        },
+        {
+          "archivo": "brillante-santa-tecla",
+          "titulo": "Brillante, Santa Tecla"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "estrella",
+      "nombre": "Servicio Estrella",
+      "marca": "capillas",
+      "cofre": "Básica",
+      "descripcion": "Es el servicio funerario de Capillas Memoriales que cuenta con todos los elementos necesarios para un homenaje de despedida.",
+      "incluye": [
+        "1 ataúd a escoger, categoría básica",
+        "Sala de velación Camelias (San Salvador) u Orquídeas (Soyapango)",
+        "Carroza tradicional",
+        "1 consultoría legal para preparación de testamento",
+        "50 bocadillos dulces o salados",
+        "Café y agua ilimitada",
+        "50 recuerdos",
+        "25 tarjetas",
+        "Preparación química especializada 24 horas",
+        "Libro de condolencias",
+        "Charlas del duelo"
+      ],
+      "volantes": [
+        {
+          "archivo": "estrella-san-salvador",
+          "titulo": "Estrella, San Salvador"
+        },
+        {
+          "archivo": "estrella-soyapango",
+          "titulo": "Estrella, Soyapango"
+        },
+        {
+          "archivo": "estrella-destino-final-soyapango",
+          "titulo": "Estrella + destino final, Soyapango"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "esplendor",
+      "nombre": "Servicio Esplendor",
+      "marca": "capillas",
+      "cofre": "Estándar",
+      "descripcion": null,
+      "incluye": [
+        "1 ataúd a escoger, categoría estándar",
+        "Sala de velación Camelias o Las Gardenias",
+        "Carroza tradicional",
+        "1 consultoría legal para preparación de testamento",
+        "100 unidades de pan dulce",
+        "Té, café y agua ilimitada",
+        "75 recuerdos",
+        "25 tarjetas",
+        "Libro de condolencias",
+        "Charlas del duelo"
+      ],
+      "volantes": [
+        {
+          "archivo": "esplendor-san-salvador",
+          "titulo": "Esplendor, San Salvador"
+        },
+        {
+          "archivo": "esplendor-soyapango",
+          "titulo": "Esplendor, Soyapango"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "elegance",
+      "nombre": "Servicio Elegance",
+      "marca": "capillas",
+      "cofre": "Superior",
+      "descripcion": null,
+      "incluye": [
+        "1 ataúd a escoger, categoría superior",
+        "Sala de velación Camelias y Gardenias",
+        "Carroza de lujo",
+        "100 recuerdos",
+        "Velación virtual",
+        "5 emblemas de luto",
+        "Vehículo para transportar flores",
+        "1 consultoría legal para preparación de testamento",
+        "1 consultoría legal para ejecución del testamento",
+        "150 bocadillos dulces o salados",
+        "Té y 75 refrescos",
+        "Café y agua ilimitada"
+      ],
+      "volantes": [
+        {
+          "archivo": "elegance-san-salvador",
+          "titulo": "Elegance, San Salvador"
+        },
+        {
+          "archivo": "elegance-soyapango",
+          "titulo": "Elegance, Soyapango"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "diamond",
+      "nombre": "Servicio Diamond",
+      "marca": "capillas",
+      "cofre": "Diamond",
+      "descripcion": null,
+      "incluye": [
+        "Elección de capilla según disponibilidad",
+        "Cofre a escoger, categoría Diamond",
+        "Carroza de lujo",
+        "150 recuerdos",
+        "Velación virtual",
+        "10 emblemas de luto",
+        "1 consultoría legal para preparación de testamento",
+        "1 consultoría legal para ejecución del testamento",
+        "1 vehículo para transportar flores",
+        "2 parqueos reservados para la familia doliente",
+        "1 portarretrato para colocar sobre el ataúd",
+        "1 arreglo floral",
+        "200 bocadillos dulces o salados",
+        "Té y 100 refrescos para acompañantes",
+        "Café y agua ilimitada"
+      ],
+      "volantes": [
+        {
+          "archivo": "diamond",
+          "titulo": "Plan Diamond"
+        }
+      ],
+      "precio": null
+    },
+    {
+      "id": "monaco",
+      "nombre": "Servicio Mónaco",
+      "marca": "capillas",
+      "cofre": "Emperador",
+      "descripcion": null,
+      "incluye": [
+        "Elección de capilla según disponibilidad",
+        "Cofre a escoger, categoría Emperador",
+        "Carroza de lujo",
+        "200 recuerdos",
+        "Velación virtual",
+        "10 emblemas de luto",
+        "1 consultoría legal para preparación de testamento",
+        "1 consultoría legal para ejecución del testamento",
+        "1 vehículo para transportar flores",
+        "5 parqueos reservados para la familia doliente",
+        "1 portarretrato para colocar sobre el ataúd",
+        "1 arreglo floral",
+        "200 bocadillos dulces y salados",
+        "Té y 200 refrescos para acompañantes",
+        "Café y agua ilimitada"
+      ],
+      "volantes": [
+        {
+          "archivo": "monaco-san-salvador",
+          "titulo": "Mónaco, San Salvador"
+        }
+      ],
+      "precio": null
+    }
+  ]
+}

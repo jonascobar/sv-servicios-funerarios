@@ -1,0 +1,20 @@
+# URL antiguas de Wix -> URL nuevas
+/faq /contacto 301
+/product-page/servicio-preferencial /servicios/preferencial 301
+/product-page/servicio-especial /servicios/especial 301
+/product-page/servicio-deluxe /servicios/deluxe 301
+/product-page/servicio-esmeralda /servicios/esmeralda 301
+/product-page/servicio-brillante /servicios/brillante 301
+/product-page/servicio-estrella /servicios/estrella 301
+/product-page/servicio-esplendor /servicios/esplendor 301
+/product-page/servicio-elegance /servicios/elegance 301
+/product-page/servicio-diamond /servicios/diamond 301
+/product-page/servicio-mónaco /servicios/monaco 301
+/product-page/cremación-columbario-ónix /cremaciones 301
+/product-page/cremación-columbario-cristal-o-mármol /cremaciones 301
+/product-page/lotes /cementerio 301
+/product-page/mausoleos /cementerio 301
+/product-page/jardineras /cementerio 301
+/product-page/monumentos /cementerio 301
+/store-products-sitemap.xml /sitemap.xml 301
+/pages-sitemap.xml /sitemap.xml 301
