@@ -1,4 +1,12 @@
 @font-face {
+  font-family: cinzel;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url(@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
   font-family: "Inter";
   font-style: normal;
   font-display: swap;
@@ -40,7 +48,7 @@ a { color: var(--azul); text-underline-offset: .18em; }
 .promo { background: var(--azul); color: #fff; text-align: center; font-weight: 600; font-size: 1rem; line-height: 1.35; padding: 10px 16px; margin: 0; max-width: none; }
 header { border-bottom: 1px solid var(--linea); background: #fff; }
 header .ancho { padding-top: 12px; }
-.marca { font: 600 1.35rem/1.2 var(--fn-font-sans-serif); color: var(--azul); text-decoration: none; }
+.marca { font: 600 1.35rem/1.2 cinzel, serif; color: var(--azul); text-decoration: none; }
 header nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 12px; padding-block: 4px 6px; }
 header nav a { justify-self: start; color: var(--tinta); text-decoration: none; padding: 9px 0 6px; border-bottom: 3px solid transparent; }
 header nav a:hover, header nav a[aria-current] { border-color: var(--azul); }
