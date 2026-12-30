@@ -79,7 +79,7 @@ const menu = [
     {negocio.promocion.activa && <p class="promo">{negocio.promocion.texto}</p>}
     <header>
       <div class="ancho">
-        <a class="marca" href="/">Asesoría Funeraria</a>
+        <a class="marca" href="/">Asesoría &amp; servicios</a>
         <nav aria-label="Principal">
           {menu.map(([n, r]) => <a href={r} aria-current={ruta === r || ruta.startsWith(`${r}/`) ? 'page' : undefined}>{n}</a>)}
         </nav>
@@ -89,7 +89,7 @@ const menu = [
     <footer>
       <div class="ancho">
         <div>
-          <p class="marca">Asesoría Funeraria</p>
+          <p class="marca">Asesoría &amp; servicios</p>
           <p>El Salvador</p>
           <p>{negocio.horario}</p>
         </div>
