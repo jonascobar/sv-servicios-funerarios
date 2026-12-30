@@ -20,7 +20,7 @@ const beneficios = [
     <p>Compare qué incluye cada servicio y cotice por WhatsApp. También ofrecemos <a href="/cremaciones">cremaciones</a>, <a href="/cementerio">cementerio</a> y <a href="/repatriacion">repatriación</a>.</p>
   </div>
   {grupos.map((g, i) => (
-    <section class:list={['banda', { salvia: i % 2 }]} id={g.id}>
+    <section class:list={['banda', { tono: i % 2 }]} id={g.id}>
       <div class="ancho">
         <h2>{g.nombre}</h2>
         <p>{g.financiamiento.join(' ')}</p>
