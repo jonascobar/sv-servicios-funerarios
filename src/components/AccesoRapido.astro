@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Icono from './Icono.astro';
+interface Props { href: string; icono: ComponentProps<typeof Icono>['nombre']; texto: string; detalle?: string }
+const { href, icono, texto, detalle } = Astro.props;
+---
+<a class:list={['acceso', { ancha: detalle }]} href={href} rel={href.startsWith('https:') ? 'noopener' : undefined}>
+  <Icono nombre={icono} tam={38} />
+  <span>{texto}{detalle && <small>{detalle}</small>}</span>
+</a>

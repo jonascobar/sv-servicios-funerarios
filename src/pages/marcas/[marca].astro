@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import Cotizar from '../../components/Cotizar.astro';
+import TarjetaImagen from '../../components/TarjetaImagen.astro';
+import TarjetaPlan from '../../components/TarjetaPlan.astro';
+import { imagen } from '../../lib/imagenes';
+import marcas from '../../data/marcas.json';
+import datos from '../../data/planes.json';
+import cremaciones from '../../data/cremaciones.json';
+
+export function getStaticPaths() {
+  return marcas.map((m) => ({ params: { marca: m.id }, props: { m } }));
+}
+const { m } = Astro.props;
+const planes = datos.planes.filter((p) => p.marca === m.planes);
+const financiamiento = m.planes ? datos.marcas[m.planes as 'auxiliadora'].financiamiento
+  : m.id === 'el-hogar-de-las-memorias' ? cremaciones.financiamiento : [];
+const mensaje = `Quiero información de ${m.nombre}`;
+---
+<Base titulo={`${m.nombre} | Asesoría Funeraria`}
+  descripcion={m.descripcion}
+  mensaje={mensaje}
+  migas={[{ nombre: m.nombre, ruta: `/marcas/${m.id}` }]}>
+  <div class="ancho">
+    <p class="migas"><a href="/">Inicio</a> / {m.nombre}</p>
+    <div class="dos marca-cabecera">
+      <Image src={imagen(`fotos/${m.foto}`)} alt={m.alt} widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 550px" loading="eager" />
+      <div>
+        <Image class="logo" src={imagen(`logos/${m.logo}`)} alt="" width={360} loading="eager" />
+        <p class="suave">{m.tipo}</p>
+        <h1>{m.nombre}</h1>
+        <p set:html={m.resumen} />
+        {(m.direccion || m.horario) && (
+          <dl class="datos">
+            {m.direccion && <><dt>Dirección</dt><dd>{m.direccion}</dd></>}
+            {m.horario && <><dt>Horario</dt><dd>{m.horario}</dd></>}
+          </dl>
+        )}
+        {m.sucursales.length > 0 && (
+          <>
+            <h2 class="suave sucursales-titulo">Sucursales</h2>
+            <ul class="sucursales">
+              {m.sucursales.map((s) => (
+                <li><a href={s.mapa} rel="noopener"><Icono nombre="lugar" tam={26} /><span><strong>{s.nombre}</strong><small>Cómo llegar</small></span></a></li>
+              ))}
+            </ul>
+          </>
+        )}
+        {financiamiento.length > 0 && <div class="tasa">{financiamiento.map((f) => <p>{f}</p>)}</div>}
+        <div class="botones">
+          <Cotizar mensaje={mensaje} texto="Pedir información" />
+          {m.mapa && <a class="boton claro" href={m.mapa} rel="noopener"><Icono nombre="lugar" />Cómo llegar</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="banda tono">
+    <div class="ancho">
+      <h2>Servicios de <strong>{m.nombre}</strong></h2>
+      <div class:list={['tarjetas', { par: m.servicios.length === 2 }]}>
+        {planes.map((p) => <TarjetaPlan plan={p} marca={m.nombre} />)}
+        {m.servicios.map((s) => <TarjetaImagen href={s.ruta} foto={s.foto} titulo={s.titulo} />)}
+      </div>
+    </div>
+  </section>
+  {m.galeria.length > 0 && (
+    <section class="banda ancho">
+      <h2>Conozca <strong>nuestras salas</strong></h2>
+      <div class="dos">
+        {m.galeria.map((g) => <Image src={imagen(`fotos/${g.foto}`)} alt={g.alt} widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 550px" />)}
+      </div>
+    </section>
+  )}
+</Base>

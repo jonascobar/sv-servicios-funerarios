@@ -1,79 +1,92 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import AccesoRapido from '../components/AccesoRapido.astro';
 import Cotizar from '../components/Cotizar.astro';
+import Pasos from '../components/Pasos.astro';
+import TarjetaImagen from '../components/TarjetaImagen.astro';
+import TarjetaMarca from '../components/TarjetaMarca.astro';
 import TarjetaPlan from '../components/TarjetaPlan.astro';
 import { imagen } from '../lib/imagenes';
+import { llamar, whatsapp } from '../lib/enlaces';
+import negocio from '../data/negocio.json';
 import datos from '../data/planes.json';
-import ciudades from '../data/ciudades.json';
+import marcas from '../data/marcas.json';
 const masCotizados = datos.planes.filter((p) => ['preferencial', 'estrella'].includes(p.id));
-const logos = [['auxiliadora', 'La Auxiliadora'], ['capillas', 'Capillas Memoriales'], ['colinas', 'Parque Memorial Las Colinas'], ['hogar', 'El Hogar de las Memorias']];
 ---
 <Base titulo="Servicios funerarios en El Salvador | Asesoría Funeraria"
   descripcion="Asesoría funeraria gratis para ayudarle a tomar la mejor decisión con La Auxiliadora, Capillas Memoriales, Parque Memorial Las Colinas y El Hogar de las Memorias.">
   <section class="portada">
-    <Image src={imagen('fotos/portada')} alt="Instalaciones de Capillas Memoriales, Parque Memorial Las Colinas, El Hogar de las Memorias y La Auxiliadora" widths={[480, 800, 1200, 2043]} sizes="100vw" loading="eager" fetchpriority="high" quality={70} />
-    <div class="ancho">
+    <Image src={imagen('fotos/portada')} alt="Instalaciones de Capillas Memoriales, Parque Memorial Las Colinas, El Hogar de las Memorias y La Auxiliadora" widths={[800, 1200, 2043]} sizes="(max-width:900px) 1200px, 100vw" loading="eager" fetchpriority="high" quality={70} />
+    <div class="ancho lema">
       <h1>Servicios funerarios en El Salvador</h1>
-      <p>Asesoría gratis para ayudarle a tomar la mejor decisión en servicios funerarios, cremaciones, cementerio y repatriación.</p>
-      <div class="botones">
-        <Cotizar />
-        <a class="boton claro" href="/servicios">Ver servicios</a>
+      <p><strong>Asesoría gratis</strong> para ayudarle a tomar la mejor decisión en servicios funerarios, cremaciones, cementerio y repatriación.</p>
+    </div>
+    <div class="ancho accesos">
+      <div class="panel">
+        <h2>Necesito ayuda ahora</h2>
+        <div class="cuatro">
+          <AccesoRapido icono="funeraria" texto="Funeraria" href={whatsapp('Necesito ayuda ahora con un servicio funerario')} />
+          <AccesoRapido icono="cremacion" texto="Cremación" href={whatsapp('Necesito ayuda ahora con una cremación')} />
+          <AccesoRapido icono="cementerio" texto="Cementerio" href={whatsapp('Necesito ayuda ahora con un espacio en el cementerio')} />
+          <AccesoRapido icono="repatriacion" texto="Repatriación" href={whatsapp('Necesito ayuda ahora con una repatriación')} />
+        </div>
       </div>
+      <div class="panel">
+        <h2>Estoy planificando a futuro</h2>
+        <div class="tres">
+          <AccesoRapido icono="funeraria" texto="Funeraria" href="/servicios" />
+          <AccesoRapido icono="cremacion" texto="Cremación" href="/cremaciones" />
+          <AccesoRapido icono="cementerio" texto="Cementerio" href="/cementerio" />
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Asesoría 24/7</h2>
+        <AccesoRapido icono="telefono" texto="Llamar ahora" detalle={negocio.telefonoVisible} href={llamar} />
+      </div>
+    </div>
+  </section>
+
+  <section class="banda ancho dos proceso">
+    <Image src={imagen('fotos/hogar-sala')} alt="Sala con bancas de madera en El Hogar de las Memorias" widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 480px" />
+    <div>
+      <h2>¿Cuál es el proceso para <strong>despedir a su ser querido</strong>?</h2>
+      <p>Le acompañamos y asesoramos en cada paso, <strong>las 24 horas</strong>.</p>
+      <Pasos />
+      <div class="botones"><Cotizar mensaje="Hola, necesito asesoría funeraria" texto="Quiero que me asesoren" /></div>
+    </div>
+  </section>
+
+  <section class="banda tono">
+    <div class="ancho">
+      <h2>Conozca nuestras <strong>funerarias y parques</strong></h2>
+      <div class="tarjetas cuadro">{marcas.map((m) => <TarjetaMarca marca={m} />)}</div>
     </div>
   </section>
 
   <section class="banda ancho">
-    <h2>Nuestras marcas</h2>
-    <ul class="logos">
-      {logos.map(([id, n]) => <li><Image src={imagen(`logos/${id}`)} alt={n} width={360} /></li>)}
-    </ul>
+    <h2>Explore nuestros <strong>servicios</strong></h2>
+    <div class="tarjetas cuadro">
+      <TarjetaImagen href="/servicios" foto="funeraria" titulo="Funeraria" texto="Planes con velación, preparación y carroza" />
+      <TarjetaImagen href="/cremaciones" foto="columbario-cristal" titulo="Cremaciones" texto="Columbarios de ónix, mármol y cristal" />
+      <TarjetaImagen href="/cementerio" foto="mausoleo-bella-vista" titulo="Cementerio" texto="Lotes, mausoleos y jardineras" />
+      <TarjetaImagen href="/repatriacion" foto="repatriacion" titulo="Repatriación" texto="De Estados Unidos a El Salvador" />
+    </div>
   </section>
 
   <section class="banda tono">
     <div class="ancho">
-      <h2>Los más cotizados</h2>
-      <p>Con el fin de satisfacer todas sus necesidades mientras enfrenta las dificultades que conlleva la muerte de un ser querido, le brindamos una amplia gama de servicios y productos. Desde la coordinación de la logística hasta la preparación de la documentación, usted está en buenas manos con nosotros.</p>
+      <h2>Los <strong>más cotizados</strong></h2>
+      <p>Con el fin de satisfacer todas sus necesidades mientras enfrenta las dificultades que conlleva la muerte de un ser querido, le brindamos una <strong>amplia gama de servicios y productos</strong>. Desde la coordinación de la logística hasta la preparación de la documentación, <strong>usted está en buenas manos con nosotros</strong>.</p>
       <div class="tarjetas par">
         {masCotizados.map((p) => <TarjetaPlan plan={p} marca={datos.marcas[p.marca as 'auxiliadora'].nombre} />)}
       </div>
-      <p style="margin-top:1.5em"><a href="/servicios">Ver todos los servicios funerarios</a></p>
     </div>
   </section>
 
-  <section class="banda ancho dos">
-    <div>
-      <h2>Repatriación</h2>
-      <p>Servicios funerarios de repatriación para clientes en el extranjero, incluyendo los trámites, el traslado del ser querido y el boleto aéreo del cofre y de un acompañante.</p>
-      <div class="botones">
-        <Cotizar mensaje="Quiero cotizar una repatriación" texto="Cotizar repatriación" />
-        <a class="boton claro" href="/repatriacion">Qué incluye</a>
-      </div>
-    </div>
-    <div>
-      <h3>Ciudades en Estados Unidos</h3>
-      <ul class="ciudades">{ciudades.map((c) => <li>{c}</li>)}</ul>
-    </div>
-  </section>
-
-  <section class="banda tono">
-    <div class="ancho dos">
-      <Image src={imagen('fotos/columbario-onix')} alt="Columbarios de ónix iluminados en El Hogar de las Memorias" widths={[400, 700, 1000]} sizes="(max-width:900px) 92vw, 550px" />
-      <div>
-        <h2>Cremaciones</h2>
-        <blockquote>“Cada columbario se convertirá en la esencia de su ser amado, donde usted podrá colocar detalles únicos que marcaron una historia.”</blockquote>
-        <p>Columbarios de ónix, mármol y cristal en El Hogar de las Memorias.</p>
-        <a class="boton claro" href="/cremaciones">Más detalles</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="banda ancho dos">
-    <div>
-      <h2>Cementerio</h2>
-      <p>Lotes, mausoleos, monumentos y jardineras en Parque Memorial Las Colinas.</p>
-      <a class="boton claro" href="/cementerio">Ver opciones</a>
-    </div>
-    <Image src={imagen('fotos/mausoleos')} alt="Mausoleos de Parque Memorial Las Colinas" widths={[400, 700, 1200]} sizes="(max-width:900px) 92vw, 550px" />
+  <section class="banda ancho planifique">
+    <h2><strong>Planifique</strong> con tiempo</h2>
+    <p>Conozca los <strong>planes de prenecesidad</strong> y las opciones de pago con <strong>tasa 0</strong>. La asesoría es gratis.</p>
+    <Cotizar mensaje="Quiero cotizar un plan de prenecesidad" />
   </section>
 </Base>

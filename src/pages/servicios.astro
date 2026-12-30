@@ -17,7 +17,7 @@ const beneficios = [
   migas={[{ nombre: 'Servicios', ruta: '/servicios' }]}>
   <div class="ancho titulo">
     <h1>Servicios funerarios</h1>
-    <p>Compare qué incluye cada servicio y cotice por WhatsApp. También ofrecemos <a href="/cremaciones">cremaciones</a>, <a href="/cementerio">cementerio</a> y <a href="/repatriacion">repatriación</a>.</p>
+    <p><strong>Compare qué incluye cada servicio</strong> y cotice por WhatsApp. También ofrecemos <a href="/cremaciones">cremaciones</a>, <a href="/cementerio">cementerio</a> y <a href="/repatriacion">repatriación</a>.</p>
   </div>
   {grupos.map((g, i) => (
     <section class:list={['banda', { tono: i % 2 }]} id={g.id}>
@@ -30,7 +30,7 @@ const beneficios = [
   ))}
   <section class="banda ancho">
     <h2>Beneficios de los planes de prenecesidad</h2>
-    <p>Al adquirir planes de prenecesidad puede obtener estos beneficios:</p>
+    <p>Al adquirir <strong>planes de prenecesidad</strong> puede obtener estos beneficios:</p>
     <div class="dos">
       {beneficios.map(([n, imgs, t]) => (
         <div>

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import { imagen } from '../lib/imagenes';
+const { marca: m } = Astro.props;
+const lugar = m.direccion ?? m.sucursales.map((s: { nombre: string }) => s.nombre).join(', ');
+---
+<article class="tarjeta marca-card">
+  <Image src={imagen(`fotos/${m.foto}`)} alt="" widths={[360, 560, 800]} sizes="(max-width:640px) 92vw, 380px" />
+  <div>
+    <Image class="logo" src={imagen(`logos/${m.logo}`)} alt="" width={300} />
+    <h3><a href={`/marcas/${m.id}`}>{m.nombre}</a></h3>
+    <p set:html={m.resumen} />
+    {lugar && <p class="lugar"><Icono nombre="lugar" />{lugar}</p>}
+    <span class="flecha"><Icono nombre="flecha" /></span>
+  </div>
+</article>

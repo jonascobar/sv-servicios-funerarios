@@ -1,0 +1,10 @@
+---
+const pasos = [
+  'Obtener el <strong>certificado médico de defunción</strong>.',
+  'Decidir el <strong>lugar de velación</strong> y el tipo de despedida.',
+  'Elegir el <strong>servicio funerario</strong> y la cremación o el sepelio.',
+  '<strong>Velación</strong>.',
+  'Ceremonia de <strong>sepelio o cremación</strong>.',
+];
+---
+<ol class="pasos">{pasos.map((p) => <li><span set:html={p} /></li>)}</ol>
