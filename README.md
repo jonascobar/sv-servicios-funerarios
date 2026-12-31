@@ -9,6 +9,8 @@ Sitio estático hecho con Astro y pensado para Cloudflare Workers (archivos est�
 | Teléfono, correo, horario, Facebook | `src/data/negocio.json` |
 | La promoción | `src/data/negocio.json`: edite `texto`, o ponga `"activa": false` para ocultarla |
 | Qué incluye un plan, tasa 0 | `src/data/planes.json` |
+| Funerarias y parques: sucursales, dirección, horario, mapa | `src/data/marcas.json` (lo que esté en `null` no se muestra) |
+| Pasos del proceso | `src/components/Pasos.astro` |
 | Cremaciones | `src/data/cremaciones.json` |
 | Ciudades de repatriación | `src/data/ciudades.json` |
 | Textos de una página | `src/pages/` |

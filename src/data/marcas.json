@@ -1,0 +1,89 @@
+[
+  {
+    "id": "la-auxiliadora",
+    "nombre": "La Auxiliadora",
+    "tipo": "Funeraria",
+    "resumen": "Servicios funerarios con sala de velación, preparación y carroza, y opciones de pago con <strong>tasa 0</strong>.",
+    "descripcion": "Servicios funerarios de La Auxiliadora en San Salvador, Santa Tecla, Santa Ana y Sonsonate. Compare sus planes y reciba asesoría gratis por WhatsApp.",
+    "foto": "marca-auxiliadora",
+    "alt": "Fachada de La Auxiliadora",
+    "fotoPagina": { "foto": "auxiliadora-sala", "alt": "Sala de velación de La Auxiliadora con sillones, sillas y un crucifijo" },
+    "logo": "auxiliadora",
+    "planes": "auxiliadora",
+    "servicios": [],
+    "galeria": [],
+    "sucursales": [
+      { "nombre": "San Salvador", "mapa": "https://maps.app.goo.gl/61z13TtUDcWDbsRt5" },
+      { "nombre": "Santa Tecla", "mapa": "https://maps.app.goo.gl/27ZpHQyWbsGuCVkv8" },
+      { "nombre": "Santa Ana", "mapa": "https://maps.app.goo.gl/5JJmxh4VbBaEHdaf6" },
+      { "nombre": "Sonsonate", "mapa": "https://maps.app.goo.gl/wuexdt3MS7qrMuf39" }
+    ],
+    "direccion": null,
+    "horario": null,
+    "mapa": null
+  },
+  {
+    "id": "capillas-memoriales",
+    "nombre": "Capillas Memoriales",
+    "tipo": "Funeraria",
+    "resumen": "Servicios funerarios en instalaciones amplias y cómodas, con opciones de pago con <strong>tasa 0</strong>.",
+    "descripcion": "Servicios funerarios de Capillas Memoriales en San Salvador y Soyapango. Compare sus planes y reciba asesoría gratis por WhatsApp.",
+    "foto": "marca-capillas",
+    "alt": "Fachada de Capillas Memoriales",
+    "logo": "capillas",
+    "planes": "capillas",
+    "servicios": [],
+    "galeria": [],
+    "sucursales": [
+      { "nombre": "San Salvador", "mapa": "https://maps.app.goo.gl/yYFsfbarNXJScPud9" },
+      { "nombre": "Soyapango", "mapa": "https://maps.app.goo.gl/tG4enDR7hzuCGBJGA" }
+    ],
+    "direccion": null,
+    "horario": null,
+    "mapa": null
+  },
+  {
+    "id": "parque-memorial-las-colinas",
+    "nombre": "Parque Memorial Las Colinas",
+    "tipo": "Cementerio",
+    "resumen": "Lotes, mausoleos, monumentos y jardineras en un <strong>ambiente totalmente natural</strong>.",
+    "descripcion": "Conozca Parque Memorial Las Colinas en El Salvador: un cementerio en un ambiente natural. Vea sus opciones y reciba asesoría gratis por WhatsApp.",
+    "foto": "jardineras",
+    "alt": "Jardineras y monumento entre árboles en Parque Memorial Las Colinas",
+    "logo": "colinas",
+    "planes": null,
+    "servicios": [
+      { "titulo": "Lotes", "foto": "parque", "ruta": "/cementerio#lotes" },
+      { "titulo": "Mausoleos", "foto": "mausoleo-bella-vista", "ruta": "/cementerio#mausoleos" },
+      { "titulo": "Monumentos y jardineras", "foto": "jardineras", "ruta": "/cementerio#monumentos-y-jardineras" }
+    ],
+    "galeria": [],
+    "sucursales": [],
+    "direccion": "Final Bosques de El Matazano #3, calle El Guaje, Soyapango, El Salvador",
+    "horario": null,
+    "mapa": "https://maps.app.goo.gl/JB5M2a7qxtaq7AeA6"
+  },
+  {
+    "id": "el-hogar-de-las-memorias",
+    "nombre": "El Hogar de las Memorias",
+    "tipo": "Cremaciones y columbarios",
+    "resumen": "Cremación y <strong>columbarios de ónix, mármol y cristal</strong> para conservar los recuerdos de su ser querido.",
+    "descripcion": "Conozca El Hogar de las Memorias en El Salvador: salas y columbarios de ónix, mármol y cristal. Reciba asesoría gratis por WhatsApp.",
+    "foto": "columbario-onix",
+    "alt": "Columbarios de ónix iluminados en El Hogar de las Memorias",
+    "logo": "hogar",
+    "planes": null,
+    "servicios": [
+      { "titulo": "Columbario de ónix", "foto": "columbario-onix-lateral", "ruta": "/cremaciones#columbario-onix" },
+      { "titulo": "Columbario de cristal o mármol", "foto": "columbario-cristal", "ruta": "/cremaciones#columbario-cristal-o-marmol" }
+    ],
+    "galeria": [
+      { "foto": "hogar-sala", "alt": "Sala con bancas de madera en El Hogar de las Memorias" },
+      { "foto": "columbario-portal-al-cielo", "alt": "Sala Portal al Cielo con columbarios de cristal" }
+    ],
+    "sucursales": [],
+    "direccion": "Avenida Olímpica y 63 Avenida Sur, Colonia Escalón, San Salvador, El Salvador",
+    "horario": null,
+    "mapa": "https://maps.app.goo.gl/61z13TtUDcWDbsRt5"
+  }
+]

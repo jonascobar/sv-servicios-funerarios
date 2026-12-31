@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import { imagen } from '../lib/imagenes';
+interface Props { href: string; foto: string; titulo: string; texto?: string }
+const { href, foto, titulo, texto } = Astro.props;
+---
+<a class="tarjeta-imagen" href={href}>
+  <Image src={imagen(`fotos/${foto}`)} alt="" widths={[360, 560, 800]} sizes="(max-width:640px) 92vw, 380px" />
+  <span class="pie">
+    <span><strong>{titulo}</strong>{texto && <span class="texto">{texto}</span>}</span>
+    <span class="flecha"><Icono nombre="flecha" /></span>
+  </span>
+</a>

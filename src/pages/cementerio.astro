@@ -13,7 +13,7 @@ const s = '(max-width:900px) 92vw, 550px';
   datos={[{ '@type': 'Service', name: 'Lotes, mausoleos, monumentos y jardineras', serviceType: 'Cementerio', areaServed: { '@type': 'Country', name: 'El Salvador' }, provider: { '@type': 'Organization', name: 'Parque Memorial Las Colinas' } }]}>
   <div class="ancho titulo">
     <h1>Parque Memorial Las Colinas</h1>
-    <p>Cuidamos todos los detalles, conservando un ambiente totalmente natural, paisajes exuberantes y asegurando la tranquilidad de los visitantes.</p>
+    <p>Cuidamos todos los detalles, conservando un <strong>ambiente totalmente natural</strong>, paisajes exuberantes y asegurando la tranquilidad de los visitantes.</p>
   </div>
   <div class="ancho" style="padding-top:16px">
     <video class="horizontal" controls preload="none" playsinline poster={poster.src} width="640" height="352" aria-label="Video: recorrido por Parque Memorial Las Colinas"><source src="/videos/parque-memorial-las-colinas.mp4" type="video/mp4" /></video>
@@ -21,7 +21,7 @@ const s = '(max-width:900px) 92vw, 550px';
   <section class="banda ancho dos" id="lotes">
     <div>
       <h2>Lotes</h2>
-      <p>Lotes con servicio de inhumación que incluye localización y adecuación de su propiedad, cripta y colocación de la misma, uso de alfombras, descensor, toldos, sillas y compactación de su propiedad.</p>
+      <p>Lotes con <strong>servicio de inhumación</strong> que incluye localización y adecuación de su propiedad, cripta y colocación de la misma, uso de alfombras, descensor, toldos, sillas y compactación de su propiedad.</p>
       <h3>Tipos de propiedad</h3>
       <ul class="lista">{['Dos nichos, sencilla', 'Tres nichos, sencilla', 'Cuatro nichos, sencilla', 'Seis nichos, doble', 'Ocho nichos, doble', 'Cuatro nichos, jardinera', 'Ocho nichos, jardinera'].map((x) => <li>{x}</li>)}</ul>
       <Cotizar mensaje="Quiero cotizar un lote en Parque Memorial Las Colinas" texto="Cotizar un lote" />
@@ -33,7 +33,7 @@ const s = '(max-width:900px) 92vw, 550px';
       <Image src={imagen('fotos/mausoleo-bella-vista')} alt="Mausoleo Bella Vista" widths={[400, 700]} sizes={s} />
       <div>
         <h2>Mausoleos</h2>
-        <p>Ubicado dentro del Parque Memorial Las Colinas, está compuesto por 6 modernos y exclusivos mausoleos, con más de 800 criptas individuales o familiares, con un innovador diseño aéreo que permite contemplar el recuerdo de esa persona amada.</p>
+        <p>Ubicado dentro del Parque Memorial Las Colinas, está compuesto por 6 modernos y exclusivos mausoleos, con <strong>más de 800 criptas</strong> individuales o familiares, con un innovador diseño aéreo que permite contemplar el recuerdo de esa persona amada.</p>
         <Cotizar mensaje="Quiero cotizar un mausoleo en Parque Memorial Las Colinas" texto="Cotizar un mausoleo" />
       </div>
     </div>
